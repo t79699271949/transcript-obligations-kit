@@ -16,9 +16,14 @@
 
 КОНТЕКСТ (обязательно учитывать):
 - Всё критичное обрабатывается локально; персональные данные и сырые транскрипты в облако не уходят.
-- Готовой методологии «транскрипт → обязательства» на GitHub нет. Опора: ADR (17,6k ★),
-  MADR (2,7k ★), Rust RFC (6,6k ★), GitLab Handbook (action items в трекере),
-  Google SRE (owner + tracking у action items), Amazon 6-pager (нарратив), Habr-2026 (полуавтомат).
+- Готовой методологии «транскрипт → обязательства» на GitHub нет. Опора:
+  ADR (17,6k ★, https://github.com/architecture-decision-record/architecture-decision-record),
+  MADR (2,7k ★, https://github.com/adr/madr),
+  Rust RFC (6,6k ★, https://github.com/rust-lang/rfcs),
+  GitLab Handbook (action items в трекере: https://handbook.gitlab.com/handbook/engineering/devops/create/engineering-managers/meetings/),
+  Google SRE (owner + tracking: https://sre.google/workbook/postmortem-culture/),
+  Amazon 6-pager (нарратив: https://www.asyncagile.org/method-stack/6-page-memo),
+  Habr-2026 (полуавтомат: https://habr.com/ru/articles/1083176).
 - Ограничение снизу: человек подтверждает результат; полная автоматика не требуется.
 
 ЧТО СДЕЛАТЬ:
