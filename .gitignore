@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+out/
+handoff/*.local.md
+*.minutes.md
+glossary.local.json
+registry.local.md
