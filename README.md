@@ -110,6 +110,7 @@ docs/02-local-agent.md      — описание локального агент
 docs/03-handoff.md          — задание локальному агенту: синтезированное описание
 docs/04-cloud-agent-prompt.md — промпт облачному агенту
 docs/05-live-scenario.md    — сценарий «уже работает»: инвентаризация → анализ → внедрение
+docs/06-artifact-model.md  — модель папок: Raw + knowledge + registry, правило значимости
 skills/transcript-obligations/SKILL.md — скилл для локального агента
 scripts/transcript_minutes_v2.py — пайплайн
 templates/glossary.example.json  — глоссарий наименований
