@@ -123,12 +123,16 @@ templates/registry.example.md    — реестр обязательств
 ## 7. Быстрый старт
 
 ```bash
-python scripts/transcript_minutes_v2.py "meeting.md" --model qwen38-35b-a3b \
+python scripts/transcript_minutes_v2.py "meeting.md" --model <ваша-модель> \
   --glossary templates/glossary.example.json \
   --registry out/registry.md
 ```
 
-Всё локально: модель — Ollama на `127.0.0.1:11434`, наружу ничего не уходит.
+Модель и адрес задаются под своё окружение: `--model` и `--base-url`
+(или переменные `OLLAMA_MODEL` и `OLLAMA_HOST`). На рабочей машине модель
+может быть другой — это нормально, пайплайн не зависит от её имени.
+
+Всё локально: модель — Ollama на `127.0.0.1:11434` (или ваш адрес), наружу ничего не уходит.
 
 ## Лицензия
 

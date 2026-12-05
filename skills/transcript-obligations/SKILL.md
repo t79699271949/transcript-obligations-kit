@@ -26,7 +26,7 @@ metadata:
 | транскрипт | да | имя `ГГГГ-ММ-ДД тема.md` |
 | `glossary.json` | нет | `canonical`, `aliases`, `type` |
 | `registry.md` | нет | append-only реестр |
-| локальная модель | да | Ollama, например `qwen38-35b-a3b` |
+| локальная модель | да | имя задаётся параметром `--model` |
 
 ## Процедура
 
@@ -120,11 +120,15 @@ confidence: 0..1
 
 ```bash
 # один файл
-python scripts/transcript_minutes_v2.py meeting.md --model qwen38-35b-a3b
+python scripts/transcript_minutes_v2.py meeting.md --model <ваша-модель>
 
 # папка + глоссарий + реестр
-python scripts/transcript_minutes_v2.py "D:/transcripts" \
+python scripts/transcript_minutes_v2.py "<папка транскриптов>" \
   --glossary glossary.json --registry out/registry.md
+
+# другой адрес Ollama (например, корпоративный сервер)
+python scripts/transcript_minutes_v2.py meeting.md --model <ваша-модель> \
+  --base-url http://<host>:11434
 
 # только предложения в глоссарий
 python scripts/transcript_minutes_v2.py meeting.md --glossary glossary.json \

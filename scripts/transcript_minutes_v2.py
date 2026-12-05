@@ -14,21 +14,26 @@
   * реестр обязательств — append-only таблица, одна строка на обязательство.
 
 Примеры:
-  python transcript_minutes_v2.py "D:/transcripts/2026-12-01 созвон.md" --registry "D:/minutes/registry.md"
-  python transcript_minutes_v2.py "D:/transcripts" --glossary "D:/glossary.json" --registry "D:/minutes/registry.md"
+  python transcript_minutes_v2.py "<файл транскрипта>.md" --model <ваша-модель> --registry "<папка>/registry.md"
+  python transcript_minutes_v2.py "<папка транскриптов>" --glossary "<папка>/glossary.json" --registry "<папка>/registry.md"
+
+Модель и адрес не заданы по умолчанию: укажите их под своё окружение.
+  --model / OLLAMA_MODEL      имя модели в вашем Ollama
+  --base-url / OLLAMA_HOST    адрес сервера (по умолчанию http://127.0.0.1:11434)
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import urllib.request
 from datetime import date
 from pathlib import Path
 
-OLLAMA = "http://127.0.0.1:11434"
+OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 
 SCHEMA = {
     "type": "object",
@@ -397,13 +402,22 @@ def process(src: Path, out_dir: Path, model: str, glossary: list[tuple[str, str]
 def main() -> int:
     ap = argparse.ArgumentParser(description="Транскрипт -> обязательства + реестр (локально, Ollama)")
     ap.add_argument("path", help="файл .md/.txt или папка")
-    ap.add_argument("--model", default="qwen38-35b-a3b")
+    ap.add_argument("--model", default=os.environ.get("OLLAMA_MODEL", ""),
+                    help="имя модели в Ollama (или OLLAMA_MODEL)")
+    ap.add_argument("--base-url", default="",
+                    help="адрес Ollama (или OLLAMA_HOST); по умолчанию http://127.0.0.1:11434")
     ap.add_argument("--out", default="", help="папка для минуток (по умолчанию рядом)")
     ap.add_argument("--registry", default="", help="файл реестра обязательств (.md), append-only")
     ap.add_argument("--glossary", default="", help="JSON-глоссарий: canonical + aliases")
     ap.add_argument("--candidates", default="", help="JSONL для предложений в глоссарий (по умолчанию рядом с реестром)")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
+
+    if not a.model:
+        ap.error("укажите --model или переменную окружения OLLAMA_MODEL")
+    if a.base_url:
+        global OLLAMA
+        OLLAMA = a.base_url.rstrip("/")
 
     gloss = load_glossary(a.glossary or None)
     if a.glossary:
