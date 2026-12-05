@@ -112,6 +112,8 @@ docs/04-cloud-agent-prompt.md — промпт облачному агенту
 docs/05-live-scenario.md    — сценарий «уже работает»: инвентаризация → анализ → внедрение
 docs/06-artifact-model.md  — модель папок: Raw + knowledge + registry, правило значимости
 docs/07-admission-and-lint.md — admission test (что писать) и lint (что проверять)
+docs/08-plan-and-practices.md — план внедрения и лучшие практики
+docs/09-history.md          — журнал: что рассматривали и почему не взяли
 skills/transcript-obligations/SKILL.md — скилл для локального агента
 scripts/transcript_minutes_v2.py — пайплайн
 templates/glossary.example.json  — глоссарий наименований
